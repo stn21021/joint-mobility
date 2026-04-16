@@ -1,125 +1,85 @@
 "use client";
 
 const steps = [
-  {
-    num: "01",
-    title: "Видео-инструкция",
-    desc: "Разбор техники движений перед тренировкой",
-  },
-  {
-    num: "02",
-    title: "GIF с последовательностью",
-    desc: "Текстовая инструкция + анимированные упражнения",
-  },
-  {
-    num: "03",
-    title: "Тренировка",
-    desc: "Посмотрели технику, посмотрели GIF — начали",
-  },
+  { num: "①", text: "Видеотренировки проходят в личном кабинете на платформе. Смотреть можно на телефоне, планшете или компьютере." },
+  { num: "②", text: "Сразу после оплаты вы получите логин и пароль от личного кабинета." },
+  { num: "③", text: "Курс содержит 12 неповторяющихся тренировок. Каждая — 30 минут. 3 тренировки в неделю." },
+  { num: "④", text: "Перед каждой тренировкой — видео-инструкция с разбором техники движений." },
+  { num: "⑤", text: "Текстовая инструкция и GIF с последовательностью упражнений. Посмотрели технику, посмотрели GIF — начали." },
+  { num: "⑥", text: "Тренировки можно останавливать и перематывать. Занимайтесь в любое удобное время." },
 ];
 
 export default function HowItWorks() {
   return (
     <section
       id="how-it-works"
-      className="px-6 py-20 md:px-16 lg:px-24 max-w-7xl mx-auto w-full"
+      className="w-full px-6 py-16 md:px-16 lg:px-24"
+      style={{ background: "var(--color-bg-alt)" }}
     >
-      {/* Section header */}
-      <div className="flex flex-col gap-3 mb-14">
-        <span
-          className="text-sm font-medium uppercase tracking-[0.2em]"
-          style={{ color: "var(--color-sand)" }}
-        >
-          Формат
-        </span>
-        <h2
-          className="text-3xl md:text-4xl font-bold"
-          style={{ fontFamily: "var(--font-display)", color: "var(--color-ink)" }}
-        >
-          Как проходят тренировки?
+      <div className="max-w-6xl mx-auto">
+        <h2 className="text-2xl md:text-3xl font-bold mb-10" style={{ color: "var(--color-ink)" }}>
+          Как проходят занятия
         </h2>
-        <p className="text-base md:text-lg max-w-xl" style={{ color: "var(--color-ink-muted)" }}>
-          Каждую неделю — 3 тренировки по 30 минут. Дома, без оборудования.
-        </p>
-      </div>
 
-      {/* Steps */}
-      <div className="grid md:grid-cols-3 gap-6 mb-14">
-        {steps.map((step) => (
-          <div
-            key={step.num}
-            className="rounded-2xl p-6 flex flex-col gap-4"
-            style={{
-              background: "var(--color-card)",
-              border: "1px solid var(--color-border)",
-            }}
-          >
-            <span
-              className="text-4xl font-bold"
-              style={{ fontFamily: "var(--font-display)", color: "var(--color-sand)" }}
+        <div className="flex flex-col gap-4">
+          {steps.map((s) => (
+            <div
+              key={s.num}
+              className="flex items-start gap-4 rounded-xl px-6 py-5"
+              style={{ background: "var(--color-card)", border: "1px solid var(--color-border)" }}
             >
-              {step.num}
-            </span>
-            <div>
-              <p className="font-semibold text-base mb-1" style={{ color: "var(--color-ink)" }}>
-                {step.title}
-              </p>
-              <p className="text-sm leading-relaxed" style={{ color: "var(--color-ink-muted)" }}>
-                {step.desc}
+              <span
+                className="text-xl font-bold flex-shrink-0 w-8 text-center"
+                style={{ color: "var(--color-accent)" }}
+              >
+                {s.num}
+              </span>
+              <p className="text-base leading-relaxed" style={{ color: "var(--color-ink)" }}>
+                {s.text}
               </p>
             </div>
-          </div>
-        ))}
-      </div>
+          ))}
+        </div>
 
-      {/* GIF preview cards */}
-      <div className="grid md:grid-cols-2 gap-6">
-        {/* GIF placeholder 1 */}
-        <div
-          className="rounded-2xl overflow-hidden aspect-video flex items-center justify-center relative"
-          style={{ background: "var(--color-sand-light)" }}
-        >
-          <div className="absolute inset-0 flex flex-col items-center justify-center gap-2">
+        {/* GIF previews */}
+        <div className="grid md:grid-cols-2 gap-4 mt-8">
+          <div
+            className="rounded-xl aspect-video flex flex-col items-center justify-center gap-3"
+            style={{ background: "var(--color-border)" }}
+          >
             <div
-              className="w-14 h-14 rounded-full flex items-center justify-center"
-              style={{ background: "var(--color-sand)" }}
+              className="w-12 h-12 rounded-full flex items-center justify-center"
+              style={{ background: "var(--color-accent)" }}
             >
-              <span className="text-white text-xl">▶</span>
+              <span className="text-white text-lg">▶</span>
             </div>
             <p className="text-sm font-medium" style={{ color: "var(--color-ink-muted)" }}>
-              Пример упражнения
+              Пример упражнения — GIF
             </p>
           </div>
-          {/* Badge overlay */}
-          <div className="absolute top-4 left-4 flex gap-2">
-            <span
-              className="text-xs font-semibold px-3 py-1 rounded-full"
-              style={{ background: "var(--color-ink)", color: "#fff" }}
+          <div
+            className="rounded-xl aspect-video flex flex-col items-center justify-center gap-3"
+            style={{ background: "var(--color-border)" }}
+          >
+            <div
+              className="w-12 h-12 rounded-full flex items-center justify-center"
+              style={{ background: "var(--color-accent)" }}
             >
-              1/4 ПАРА
-            </span>
-            <span
-              className="text-xs font-semibold px-3 py-1 rounded-full"
-              style={{ background: "var(--color-sand)", color: "#fff" }}
-            >
-              УПРАЖНЕНИЕ 2/2
-            </span>
+              <span className="text-white text-lg">▶</span>
+            </div>
+            <p className="text-sm font-medium" style={{ color: "var(--color-ink-muted)" }}>
+              Пример упражнения — GIF
+            </p>
           </div>
         </div>
 
-        {/* GIF placeholder 2 */}
-        <div
-          className="rounded-2xl overflow-hidden aspect-video flex items-end p-5"
-          style={{ background: "var(--color-ink)" }}
-        >
-          <div
-            className="w-full rounded-xl px-4 py-3"
-            style={{ background: "rgba(255,255,255,0.1)" }}
+        <div className="mt-8 text-center">
+          <button
+            className="px-10 py-4 rounded-full font-semibold text-white text-base transition-all hover:opacity-90 cursor-pointer"
+            style={{ background: "var(--color-accent)" }}
           >
-            <p className="text-white text-sm font-semibold tracking-wide uppercase">
-              Сохраняй давление пятки в пол и не сгибайся в спине
-            </p>
-          </div>
+            Оплатить курс
+          </button>
         </div>
       </div>
     </section>

@@ -1,21 +1,20 @@
 export default function Footer() {
   return (
     <footer
-      className="px-6 py-8 md:px-16 lg:px-24 flex flex-col sm:flex-row items-center justify-between gap-4"
-      style={{
-        background: "var(--color-ink)",
-        borderTop: "1px solid rgba(255,255,255,0.06)",
-      }}
+      className="w-full px-6 py-8 md:px-16 lg:px-24"
+      style={{ borderTop: "1px solid var(--color-border)" }}
     >
-      <p className="text-white/30 text-sm">
-        © 2024 — Домашние тренировки для мобильности
-      </p>
-      <button
-        className="text-sm font-medium px-6 py-2.5 rounded-full transition-all duration-200 hover:opacity-80 cursor-pointer"
-        style={{ background: "var(--color-sand)", color: "var(--color-ink)" }}
-      >
-        Купить курс
-      </button>
+      <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+        <p className="text-sm" style={{ color: "var(--color-ink-light)" }}>
+          © 2024 — Тренировки для здоровья суставов и мобильности
+        </p>
+        <button
+          className="px-6 py-3 rounded-full font-semibold text-white text-sm transition-all hover:opacity-90 cursor-pointer"
+          style={{ background: "var(--color-accent)" }}
+        >
+          Купить курс — 2 000 ₽
+        </button>
+      </div>
     </footer>
   );
 }
